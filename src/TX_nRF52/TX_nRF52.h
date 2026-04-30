@@ -7,6 +7,7 @@
 #pragma once
 
 #include <Arduino.h>
+#include <math.h>
 #include <RadioLib.h>
 #include <ArduinoJson.h>
 
@@ -79,6 +80,7 @@ buildTxPayload(const char *board_id, uint16_t cnt, uint16_t vbat_raw, uint16_t v
     float drop_per_msg = (cnt > 0)
         ? static_cast<float>(static_cast<int32_t>(v_initial_raw) - static_cast<int32_t>(vbat_raw)) / cnt
         : 0.0f;
+    float drop_per_msg_1_dec = roundf(drop_per_msg * 10.0f) / 10.0f;
 
     JsonDocument doc;
     doc["TX_BOARD_ID"] = board_id;
@@ -88,7 +90,7 @@ buildTxPayload(const char *board_id, uint16_t cnt, uint16_t vbat_raw, uint16_t v
     doc["TX_GIT_UNCOMMITTED_FILES_COUNT"] = GIT_UNCOMMITTED_FILES_COUNT;
     doc["TX_TRIGGER"] = txTriggerToString(tx_trigger);
     doc["TX_VBAT_RAW"] = vbat_raw;
-    doc["TX_VBAT_DROP_PER_MSG_RAW"] = drop_per_msg;
+    doc["TX_VBAT_DROP_PER_MSG_RAW"] = drop_per_msg_1_dec;
     String output_payload;
     output_payload.reserve(measureJson(doc) + 1);
     serializeJson(doc, output_payload);
