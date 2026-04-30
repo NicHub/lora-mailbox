@@ -90,6 +90,7 @@ buildTxPayload(const char *board_id, uint16_t cnt, uint16_t vbat_raw, uint16_t v
     doc["TX_VBAT_RAW"] = vbat_raw;
     doc["TX_VBAT_DROP_PER_MSG_RAW"] = drop_per_msg;
     String output_payload;
+    output_payload.reserve(measureJson(doc) + 1);
     serializeJson(doc, output_payload);
     return output_payload;
 }

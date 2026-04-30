@@ -158,7 +158,9 @@ void blink(
 
 void sendLoRaPayload(const char *payload)
 {
-    Serial.printf("%sSending\t\t%s", PREFIX, payload);
+    Serial.print(PREFIX);
+    Serial.print(F("Sending\t\t"));
+    Serial.println(payload);
 
     /**
      * @note Do not use the non-blocking `startTransmit()` function here.
