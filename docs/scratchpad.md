@@ -166,13 +166,12 @@ nico
 ```
 
 ```
-
-mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_nj/#" | jq .
+mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_nj/#" | jq -S .
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_nj/#" -v
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_nj/+/heartbeat_rx" -v
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_nj/98:3D:AE:ED:0E:E4/heartbeat_rx" -v
 
-mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/#" | jq .
+mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/#" | jq -S .
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/#" -v
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/+/heartbeat_rx" -v
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/B8:F8:62:F8:B0:E8/heartbeat_rx" -v
@@ -212,6 +211,9 @@ mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/B8:F
     "LORA_FREQ": 868,
     "LORA_POWER": 14,
     "LORA_PREAMBLE_LENGTH": 12,
+    "LORA_PROFILE_COUNT": 3,
+    "LORA_PROFILE_INDEX": 0,
+    "LORA_PROFILE_NAME": "lora_profile_faraday_cage",
     "LORA_SF": 12,
     "LORA_SYNCWORD": 18,
     "LORA_TCXO_VOLTAGE": 1.6,
@@ -219,35 +221,47 @@ mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/B8:F
   },
   "RX": {
     "RX_BOARD_ID": "98:3D:AE:ED:0E:E4",
-    "RX_BUILD_LOCAL_TIME": "2026-04-13T17:50:07+02:00",
-    "RX_COUNTER": 137,
-    "RX_CURRENT_LOCAL_TIME": "2026-04-13T18:45:23+02:00",
+    "RX_BUILD_LOCAL_TIME": "2026-04-26T18:38:05+02:00",
+    "RX_COUNTER": 105,
+    "RX_CURRENT_LOCAL_TIME": "2026-04-30T14:17:38+02:00",
     "RX_DEBUG": true,
-    "RX_GIT_HEAD_COMMIT_ID": "80947bf",
+    "RX_GIT_HEAD_COMMIT_ID": "f5fffc1",
     "RX_GIT_UNCOMMITTED_FILES_COUNT": "0",
     "RX_TRIGGER": "LORA_PAYLOAD_RECEIVED",
-    "RX_WEB_UI_URL": "http://10.191.69.98",
+    "RX_WEB_UI_URL": "http://172.20.10.3",
+    "RX_WIFI_NETWORKS": [
+      {
+        "bssid": "5A:23:56:CF:6A:46",
+        "configured": true,
+        "connected": true,
+        "rssi_dbm": -53,
+        "ssid": "nicophone2",
+        "visible": true
+      }
+    ],
+    "RX_WIFI_NETWORKS_REPORT_VERBOSITY": 1,
     "RX_WS_CLIENT_COUNT": 0
   },
   "RX_TX": {
     "RX_TX_COUNTER_ERROR_COUNT": 0,
     "RX_TX_COUNTER_STATUS": "OK",
-    "RX_TX_RSSI_DBM": -119,
-    "RX_TX_SNR_DB": -1.25
+    "RX_TX_RSSI_DBM": -76,
+    "RX_TX_SNR_DB": 5.25
   },
   "TX": {
     "TX_BOARD_ID": "47167765C8083088",
-    "TX_COUNTER": 137,
+    "TX_COUNTER": 105,
     "TX_DEBUG": true,
-    "TX_GIT_HEAD_COMMIT_ID": "80947bf",
+    "TX_GIT_HEAD_COMMIT_ID": "f5fffc1",
     "TX_GIT_UNCOMMITTED_FILES_COUNT": "0",
-    "TX_JSON_STRING": "{\"TX_BOARD_ID\":\"47167765C8083088\",\"TX_COUNTER\":137,\"TX_DEBUG\":true,\"TX_GIT_HEAD_COMMIT_ID\":\"80947bf\",\"TX_GIT_UNCOMMITTED_FILES_COUNT\":\"0\",\"TX_TRIGGER\":\"WAKEUP_PIN_HIGH\",\"TX_VBAT_RAW\":388}",
+    "TX_JSON_STRING": "{\"TX_BOARD_ID\":\"47167765C8083088\",\"TX_COUNTER\":105,\"TX_DEBUG\":true,\"TX_GIT_HEAD_COMMIT_ID\":\"f5fffc1\",\"TX_GIT_UNCOMMITTED_FILES_COUNT\":\"0\",\"TX_TRIGGER\":\"WAKEUP_PIN_HIGH\",\"TX_VBAT_RAW\":85,\"TX_VBAT_DROP_PER_MSG_RAW\":-0.038095}",
     "TX_TRIGGER": "WAKEUP_PIN_HIGH",
-    "TX_VBAT_GLYPH": "█",
-    "TX_VBAT_MV": 4137,
-    "TX_VBAT_PERCENT": 90,
-    "TX_VBAT_RAW": 388,
-    "TX_VBAT_STATUS": "OK"
+    "TX_VBAT_DROP_PER_MSG_RAW": -0.038095,
+    "TX_VBAT_GLYPH": "🔌",
+    "TX_VBAT_MV": 863,
+    "TX_VBAT_PERCENT": 0,
+    "TX_VBAT_RAW": 85,
+    "TX_VBAT_STATUS": "NOBAT"
   }
 }
 ```
@@ -256,11 +270,23 @@ mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/B8:F
 {
   "RX": {
     "RX_BOARD_ID": "98:3D:AE:ED:0E:E4",
-    "RX_BUILD_LOCAL_TIME": "2026-04-13T17:50:07+02:00",
-    "RX_GIT_HEAD_COMMIT_ID": "80947bf",
+    "RX_BUILD_LOCAL_TIME": "2026-04-26T18:38:05+02:00",
+    "RX_CURRENT_LOCAL_TIME": "2026-04-30T14:17:40+02:00",
+    "RX_GIT_HEAD_COMMIT_ID": "f5fffc1",
     "RX_GIT_UNCOMMITTED_FILES_COUNT": "0",
     "RX_TRIGGER": "HEARTBEAT_RX",
-    "RX_WEB_UI_URL": "http://10.191.69.98"
+    "RX_WEB_UI_URL": "http://172.20.10.3",
+    "RX_WIFI_NETWORKS": [
+      {
+        "bssid": "5A:23:56:CF:6A:46",
+        "configured": true,
+        "connected": true,
+        "rssi_dbm": -56,
+        "ssid": "nicophone2",
+        "visible": true
+      }
+    ],
+    "RX_WIFI_NETWORKS_REPORT_VERBOSITY": 1
   }
 }
 ```
@@ -274,4 +300,26 @@ mosquitto_pub \
     -P guest123 \
     -t "mbx_nj/simulator/pwm" \
     -m "$(hostname) - $(date "+%Y-%m-%dT%H:%M:%S")"
+```
+
+## FreeRTOS
+
+```bash
+git switch --detach fa6d5c2
+
+git worktree add -d ../lora-mailbox-before-rtos fa6d5c2
+```
+
+Le commit juste avant la première introduction de `#include <FreeRTOS.h>` dans src/TX_nRF52/TX_nRF52.cpp est :
+
+  - fa6d5c2 - refactor: Architectural improvements for ODR, memory and performance
+
+  La première apparition de cette ligne est dans :
+
+  - 29eb153 - refactor: simplify TX heartbeat sleep logic using FreeRTOS semaphores
+
+Pour le retrouver
+
+```bash
+git log --reverse -S'#include <FreeRTOS.h>' --follow -- src/TX_nRF52/TX_nRF52.cpp
 ```
