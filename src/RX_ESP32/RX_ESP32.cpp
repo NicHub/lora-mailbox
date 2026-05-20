@@ -336,6 +336,7 @@ void setupMQTT()
 void setupWiFi()
 {
     lmb_wifi.begin();
+    publishRxWifiReconnectedMessage();
 }
 
 void setupLoRaRX()
