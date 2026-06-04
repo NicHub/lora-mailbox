@@ -299,7 +299,12 @@ mosquitto_pub \
     -u guest \
     -P guest123 \
     -t "mbx_nj/simulator/pwm" \
-    -m "$(hostname) - $(date "+%Y-%m-%dT%H:%M:%S")"
+    -m "$(
+        printf \
+            '{"host":"%s","timestamp":"%s"}' \
+            "$(hostname)" \
+            "$(date '+%Y-%m-%dT%H:%M:%S')"
+    )"
 ```
 
 ## FreeRTOS
