@@ -328,3 +328,13 @@ Pour le retrouver
 ```bash
 git log --reverse -S'#include <FreeRTOS.h>' --follow -- src/TX_nRF52/TX_nRF52.cpp
 ```
+
+
+-   2026-06-04
+    -   Recharge batterie 18650
+    -   Dernier heartbeat
+        -   05:51:55
+        -   3575 mV / 336
+        -   cnt 6675
+    -   Recharge (chargeur vape XTAR VC4)
+        -   1862 mAh / 4.2 V
