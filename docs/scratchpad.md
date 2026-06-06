@@ -35,7 +35,7 @@ BQ25100 https://www.ti.com/lit/ds/symlink/bq25100a.pdf
 
 ---
 
-## MQTT charcter count limit
+## MQTT character count limit
 
 -   [knolleary/PubSubClient] character count per message is limited to 233.
 -   [PsychicMqttClient] character count per message is limited by hardware.
@@ -165,7 +165,24 @@ nico
 #endif
 ```
 
+
+```bash
+mosquitto_pub \
+    -h mqtt.ouilogique.ch \
+    -p 8883 \
+    --insecure \
+    -u guest \
+    -P guest123 \
+    -t "mbx_nj/simulator/pwm" \
+    -m "$(
+        printf \
+            '{"host":"%s","timestamp":"%s"}' \
+            "$(hostname)" \
+            "$(date '+%Y-%m-%dT%H:%M:%S')"
+    )"
 ```
+
+```bash
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_nj/#" | jq -S .
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_nj/#" -v
 mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_nj/+/heartbeat_rx" -v
@@ -291,22 +308,6 @@ mosquitto_sub -h mqtt.ouilogique.ch -p 8883 -u guest -P guest123 -t "mbx_rz/B8:F
 }
 ```
 
-```bash
-mosquitto_pub \
-    -h mqtt.ouilogique.ch \
-    -p 8883 \
-    --insecure \
-    -u guest \
-    -P guest123 \
-    -t "mbx_nj/simulator/pwm" \
-    -m "$(
-        printf \
-            '{"host":"%s","timestamp":"%s"}' \
-            "$(hostname)" \
-            "$(date '+%Y-%m-%dT%H:%M:%S')"
-    )"
-```
-
 ## FreeRTOS
 
 ```bash
@@ -329,6 +330,29 @@ Pour le retrouver
 git log --reverse -S'#include <FreeRTOS.h>' --follow -- src/TX_nRF52/TX_nRF52.cpp
 ```
 
+```bash
+# On macOS, the `date` command does not support GNU format specifiers.
+# So install `coreutils` and use `gdate`
+brew install coreutils
+```
+
+```bash
+NTFY_USERNAME=...
+NTFY_PASSWORD=...
+command -v gdate >/dev/null 2>&1 || alias gdate=date
+curl -fsS \
+    -u "$NTFY_USERNAME:$NTFY_PASSWORD" \
+    -H "Title: 🤔 $(TZ=Europe/Zurich gdate '+%Y-%m-%dT%H:%M:%S%:z')" \
+    -H 'Priority: default' \
+    -d "$(
+        printf \
+            '{"type":"%s","host":"%s","timestamp":"%s"}' \
+            "Test" \
+            "$(hostname)" \
+            "$(TZ=Europe/Zurich gdate '+%Y-%m-%dT%H:%M:%S%:z')"
+    )" \
+    https://ntfy.ouilogique.ch/mbx_nj
+```
 
 -   2026-06-04
     -   Recharge batterie 18650
