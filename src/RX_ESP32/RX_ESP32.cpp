@@ -327,6 +327,11 @@ void publishRxWifiReconnectedMessage()
         lmb_ntfy.sendMsg(json_doc);
 }
 
+void publishStartupMessages()
+{
+    publishRxBootMessage();
+}
+
 void setupMQTT()
 {
     lmb_mqtt.begin();
