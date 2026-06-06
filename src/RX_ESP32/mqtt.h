@@ -21,7 +21,7 @@ class LoraMailboxMqtt
     const char *mqtt_server;
     const int mqtt_port;
     const char *mqtt_default_topic;
-    String mqtt_uri;
+    char mqtt_uri[128] = {};
     bool mqtt_started = false;
     bool mqtt_connected = false;
     String pending_payload;

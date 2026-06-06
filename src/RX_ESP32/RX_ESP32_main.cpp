@@ -13,8 +13,10 @@ void setup()
     setupSerial();
     setupLoRa();
     setupLoRaRX();
+    // Bring up networking first, then MQTT, then publish startup state.
     setupWiFi();
     setupMQTT();
+    publishRxBootMessage();
 }
 
 void loop()

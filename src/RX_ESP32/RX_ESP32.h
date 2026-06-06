@@ -29,6 +29,8 @@ void setupWiFi();
 
 void setupMQTT();
 
+void publishRxBootMessage();
+
 void publishRxWifiReconnectedMessage();
 
 void heartBeat();

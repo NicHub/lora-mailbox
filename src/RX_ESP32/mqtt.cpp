@@ -79,7 +79,7 @@ bool LoraMailboxMqtt::publishPayload(const String &payload, const char *topic)
             mqtt_connected,
             static_cast<unsigned>(payload.length()),
             topic,
-            mqtt_uri.c_str());
+            mqtt_uri);
         return false;
     }
     return true;
@@ -129,10 +129,14 @@ bool LoraMailboxMqtt::publishPayloadToTopicList(const String &payload, const Str
 LoraMailboxMqtt::LoraMailboxMqtt(const char *server, int port, const char *topic)
     : mqtt_server(server), mqtt_port(port), mqtt_default_topic(topic)
 {
-    if (settings::mqtt::USE_TLS)
-        mqtt_uri = String("mqtts://") + mqtt_server + ":" + mqtt_port;
-    else
-        mqtt_uri = String("mqtt://") + mqtt_server + ":" + mqtt_port;
+    snprintf(
+        mqtt_uri,
+        sizeof(mqtt_uri),
+        "%s://%s:%d",
+        settings::mqtt::USE_TLS ? "mqtts" : "mqtt",
+        mqtt_server,
+        mqtt_port);
+    Serial.printf("MQTT URI configured: %s\n", mqtt_uri);
 }
 
 void LoraMailboxMqtt::reconnect()
@@ -155,7 +159,7 @@ void LoraMailboxMqtt::begin()
     if (!settings::mqtt::ENABLED)
         return;
 
-    client.setServer(mqtt_uri.c_str());
+    client.setServer(mqtt_uri);
     if (settings::mqtt::USE_TLS)
         client.setCACert(MQTT_ROOT_CA);
     if (strlen(settings::mqtt::USERNAME) > 0)
@@ -189,6 +193,7 @@ void LoraMailboxMqtt::begin()
         [this](esp_mqtt_error_codes_t error)
         {
             mqtt_connected = false;
+            mqtt_started = false;
             Serial.printf(
                 "MQTT error: type=%d connect_return=%d esp_tls_last=0x%x tls_stack=0x%x "
                 "sock_errno=%d\n",
@@ -244,7 +249,7 @@ void LoraMailboxMqtt::sendMsg(JsonDocument json_doc)
             mqtt_connected,
             static_cast<unsigned>(mqtt_string.length()),
             static_cast<unsigned>(final_topic_count),
-            mqtt_uri.c_str());
+            mqtt_uri);
         return;
     }
 
