@@ -180,7 +180,9 @@ If the VS Code linter does not recognize project include paths or board constant
 
 ## See also
 
--   https://github.com/PricelessToolkit/PirBOX-LITE.git
+-   https://github.com/PricelessToolkit/PirBOX-LITE
+-   https://github.com/PricelessToolkit/PirBOX-MAX
+-   https://github.com/LoRaWahnsinn/LoRaKastl
 
 ## License
 

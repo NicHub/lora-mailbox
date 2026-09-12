@@ -17,4 +17,12 @@
 -   [ ] Mettre la doc à jour
 -   [ ] Remplacer NTFY par une solution 100% MQTT
 -   [ ] Implémenter une solution LoRaWAN, probablement via TTN
-
+-   [ ] RX : fiabiliser la reconnexion au partage de connexion Wi‑Fi de l’iPhone
+    -   Constat du 25 juillet 2026 : `seeed_xiao_esp32s3-rx` perd l’accès à `nicophone2` après environ deux jours, tandis que le Mac reste connecté. Désactiver puis réactiver le partage de connexion rétablit immédiatement l’ESP32.
+    -   Hypothèse à vérifier : échec du renouvellement du bail DHCP ou de la reconnexion côté ESP32.
+    -   Surveiller périodiquement `WiFi.status()` ainsi que la validité de `WiFi.localIP()`.
+    -   Journaliser les évènements Wi‑Fi, les motifs de déconnexion, l’adresse IP et chaque tentative de récupération.
+    -   En cas de panne prolongée, tenter une récupération graduelle avec temporisation : reconnexion, réinitialisation de l’interface Wi‑Fi, puis `ESP.restart()` après plusieurs échecs.
+    -   Ne pas utiliser d’adresse IP statique pour contourner le problème.
+    -   Vérifier le comportement après l’expiration ou le renouvellement du bail DHCP.
+    -   Tester pendant plus de 48 heures et tester aussi la récupération après désactivation puis réactivation du partage de connexion.

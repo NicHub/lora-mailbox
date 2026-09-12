@@ -92,6 +92,9 @@ done
 mosquitto_sub -h test.mosquitto.org -t "mailboxtest"
 
 pio device monitor -e seeed_xiao_esp32s3-rx
+pio device monitor -e seeed_xiao_esp32s3-rx | jq -RrS '. as $line | try ($line | fromjson) catch $line'
+pio device monitor -e seeed_xiao_esp32s3-rx | jq -R --unbuffered -S 'fromjson? // empty'
+pio device monitor -e seeed_xiao_esp32s3-rx | jq -RS 'fromjson? // empty'
 ```
 
 # IoT BMS Requirements
@@ -337,13 +340,14 @@ brew install coreutils
 ```
 
 ```bash
+# Priority: Min, Low, Default, High, Max
 NTFY_USERNAME=...
 NTFY_PASSWORD=...
 command -v gdate >/dev/null 2>&1 || alias gdate=date
 curl -fsS \
     -u "$NTFY_USERNAME:$NTFY_PASSWORD" \
     -H "Title: 🤔 $(TZ=Europe/Zurich gdate '+%Y-%m-%dT%H:%M:%S%:z')" \
-    -H 'Priority: default' \
+    -H 'Priority: Max' \
     -d "$(
         printf \
             '{"type":"%s","host":"%s","timestamp":"%s"}' \
